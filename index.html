@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide complet pour initialiser un dépôt Git local - Titre Professionnel DWWM 2025. Installation, configuration, commandes de base et bonnes pratiques Git pour développeurs web.">
+    <meta name="keywords" content="Git, Dépôt local, GitHub, GitLab, DWWM, Développeur Web, Versioning, Formation 2025">
+    <meta name="author" content="MODE 83 - Jean-Claude Lugo, formateur chez MODE 83, centre du numérique et des innovations, Draguignan, France">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Initialiser un dépôt Git - Guide DWWM 2025">
+    <meta property="og:description" content="Guide complet pour débuter avec Git et initialiser un dépôt local">
+    
+    <link rel="shortcut icon" href="images/dwwm-2025-illustration.svg" type="image/x-icon">
+    <title>Initialiser un dépôt Git local - Guide DWWM 2025 | MODE 83</title>
+    
+    <!-- Preconnect pour améliorer les performances -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    
+    <!-- Google Fonts optimisé -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #ec4899;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --git-color: #f05032;
+            --github-color: #181717;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-rainbow: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe, #43e97b, #38f9d7);
+            
+            /* Variables responsive */
+            --spacing-xs: clamp(0.25rem, 1vw, 0.5rem);
+            --spacing-sm: clamp(0.5rem, 2vw, 1rem);
+            --spacing-md: clamp(1rem, 3vw, 2rem);
+            --spacing-lg: clamp(1.5rem, 4vw, 3rem);
+            --spacing-xl: clamp(2rem, 5vw, 4rem);
+            
+            --font-xs: clamp(0.625rem, 2vw, 0.875rem);
+            --font-sm: clamp(0.75rem, 2.5vw, 1rem);
+            --font-base: clamp(0.875rem, 3vw, 1.125rem);
+            --font-lg: clamp(1rem, 3.5vw, 1.5rem);
+            --font-xl: clamp(1.25rem, 4vw, 2rem);
+            --font-2xl: clamp(1.5rem, 5vw, 2.5rem);
+            --font-3xl: clamp(1.75rem, 6vw, 3rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: clamp(12px, 2vw, 16px);
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Barre de progression en haut avec dégradé arc-en-ciel */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: clamp(3px, 0.5vh, 5px);
+            background: var(--gradient-rainbow);
+            background-size: 200% 100%;
+            animation: rainbow 3s linear infinite;
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Particules d'arrière-plan animées */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: clamp(2px, 0.5vw, 4px);
+            height: clamp(2px, 0.5vw, 4px);
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Container principal avec glassmorphism */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: min(1200px, 95vw);
+            margin: 0 auto;
+            padding: var(--spacing-md) var(--spacing-sm);
+            width: 100%;
+        }
+
+        /* Header avec effet glassmorphism */
+        .header-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: clamp(15px, 3vw, 30px);
+            padding: var(--spacing-lg) var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.8s ease-out;
+            text-align: center;
+            width: 100%;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-section h1 {
+            font-size: var(--font-3xl);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .header-section .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: var(--font-base);
+            font-weight: 300;
+            word-break: break-word;
+        }
+
+        .header-section .badge-custom {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: var(--spacing-sm);
+            border: 2px solid #10b981;
+            animation: glow 2s ease-in-out infinite;
+            font-size: var(--font-xs);
+            word-break: break-word;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.8); }
+        }
+
+        /* Sections avec effet glassmorphism */
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: clamp(15px, 3vw, 25px);
+            padding: var(--spacing-lg) var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+            width: 100%;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content-section h2 {
+            font-size: var(--font-2xl);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            padding-bottom: var(--spacing-sm);
+            word-break: break-word;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: clamp(50px, 10vw, 100px);
+            height: clamp(3px, 0.5vh, 4px);
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .content-section h3 {
+            font-size: var(--font-xl);
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-top: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+            word-break: break-word;
+        }
+
+        .content-section h4 {
+            font-size: var(--font-lg);
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-top: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            word-break: break-word;
+        }
+
+        .content-section p,
+        .content-section li {
+            font-size: var(--font-base);
+            color: var(--dark-color);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+            word-break: break-word;
+        }
+
+        /* Steps avec numérotation */
+        .step-container {
+            position: relative;
+            padding-left: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: clamp(40px, 8vw, 60px);
+            height: clamp(40px, 8vw, 60px);
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-xl);
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .step-content {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: var(--spacing-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Cards pour exemples */
+        .example-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .example-card .icon {
+            font-size: var(--font-2xl);
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .example-card h4 {
+            font-size: var(--font-lg);
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Liste avec puces personnalisées */
+        .custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .custom-list li {
+            position: relative;
+            padding-left: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .custom-list li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-size: var(--font-lg);
+        }
+
+        /* Alertes personnalisées */
+        .alert-custom {
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            border-left: 4px solid;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .alert-custom.alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--info-color);
+            color: #1e40af;
+        }
+
+        .alert-custom.alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning-color);
+            color: #92400e;
+        }
+
+        .alert-custom.alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success-color);
+            color: #065f46;
+        }
+
+        .alert-custom.alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .alert-custom i {
+            font-size: var(--font-xl);
+            flex-shrink: 0;
+        }
+
+        /* Code blocks */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: var(--spacing-md);
+            margin: var(--spacing-sm) 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-sm);
+            position: relative;
+        }
+
+        .code-block code {
+            display: block;
+            white-space: pre;
+        }
+
+        .copy-button {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            cursor: pointer;
+            font-size: var(--font-xs);
+            transition: background 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background: var(--secondary-color);
+        }
+
+        .copy-button.copied {
+            background: var(--success-color);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: var(--spacing-lg);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: clamp(10px, 2vw, 15px);
+            top: 0;
+            bottom: 0;
+            width: clamp(2px, 0.4vw, 3px);
+            background: var(--gradient-1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * var(--spacing-lg) + clamp(6px, 1.3vw, 10px));
+            top: clamp(5px, 1vw, 10px);
+            width: clamp(12px, 2.5vw, 18px);
+            height: clamp(12px, 2.5vw, 18px);
+            background: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .timeline-content {
+            background: white;
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: var(--spacing-md);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-left: 4px solid var(--primary-color);
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        /* Tableau de commandes */
+        .command-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: var(--spacing-md);
+            overflow-x: auto;
+            display: block;
+        }
+
+        .command-table thead {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .command-table th,
+        .command-table td {
+            padding: var(--spacing-sm);
+            text-align: left;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            font-size: var(--font-sm);
+        }
+
+        .command-table tbody tr:nth-child(even) {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .command-table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .command-table code {
+            background: #1e293b;
+            color: #10b981;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-xs);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: clamp(15px, 3vw, 30px);
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: var(--font-sm);
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid white;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer a:hover {
+            opacity: 0.8;
+        }
+
+        /* Bouton retour en haut */
+        #back-to-top {
+            position: fixed;
+            bottom: clamp(20px, 4vw, 40px);
+            right: clamp(20px, 4vw, 40px);
+            width: clamp(45px, 9vw, 60px);
+            height: clamp(45px, 9vw, 60px);
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            font-size: var(--font-lg);
+        }
+
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Animations pour le scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .step-container {
+                padding-left: var(--spacing-lg);
+            }
+
+            .step-number {
+                width: clamp(35px, 10vw, 50px);
+                height: clamp(35px, 10vw, 50px);
+            }
+
+            .command-table {
+                font-size: var(--font-xs);
+            }
+
+            .timeline {
+                padding-left: var(--spacing-md);
+            }
+        }
+
+        /* Accessibilité */
+        .keyboard-navigation *:focus {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .particles,
+            #progress-bar,
+            #back-to-top,
+            .footer {
+                display: none;
+            }
+
+            .content-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre de progression -->
+    <div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+    <!-- Particules d'arrière-plan -->
+    <div class="particles" aria-hidden="true"></div>
+
+    <!-- Container principal -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header-section">
+            <h1>
+                <i class="fab fa-git-alt" aria-hidden="true"></i>
+                Initialiser un dépôt Git Local
+            </h1>
+            <p class="subtitle">
+                Guide complet pour débutants<br>
+                Développeur Web et Web Mobile (DWWM) - Année 2025
+            </p>
+            <span class="badge-custom" style="color: #fff;">
+                <i class="fas fa-code-branch" aria-hidden="true"></i> Maîtrisez Git dès maintenant
+            </span>
+        </header>
+
+        <!-- Introduction -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-info-circle" aria-hidden="true"></i> Qu'est-ce que Git ?</h2>
+            <p>
+                <strong>Git</strong> est un système de <strong>contrôle de version distribué</strong> créé par Linus Torvalds en 2005. <br> C'est l'outil le plus utilisé par les développeurs pour gérer le code source de leurs projets.
+            </p>
+            
+            <div class="alert-custom alert-info">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                    <strong>En termes simples :</strong> <br> Git vous permet de sauvegarder l'historique complet de vos modifications, de revenir en arrière si nécessaire, de travailler en équipe sans conflit, et de gérer différentes versions de votre code.
+                </div>
+            </div>
+
+            <h3><i class="fas fa-star"></i> Pourquoi utiliser Git ?</h3>
+            <div class="row g-3 mt-3">
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <div class="icon"><i class="fas fa-history"></i></div>
+                        <h4>Historique complet</h4>
+                        <p>Chaque modification est enregistrée avec un message, une date et un auteur. <br> Vous pouvez revenir à n'importe quelle version précédente.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <div class="icon"><i class="fas fa-users"></i></div>
+                        <h4>Travail collaboratif</h4>
+                        <p>Plusieurs développeurs peuvent travailler simultanément sur le même projet sans écraser le travail des autres.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <div class="icon"><i class="fas fa-code-branch"></i></div>
+                        <h4>Branches multiples</h4>
+                        <p>Créez des branches pour développer de nouvelles fonctionnalités sans affecter le code principal.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>Sauvegarde sécurisée</h4>
+                        <p>Votre code est sauvegardé localement et peut être synchronisé avec des serveurs distants <br> (GitHub, GitLab).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-custom alert-success mt-3">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <strong>Pour le titre DWWM :</strong> <br> La compétence C1.1 "Installer et configurer son environnement de travail" inclut la maîtrise de Git. C'est un outil essentiel que vous utiliserez quotidiennement.
+                </div>
+            </div>
+        </section>
+
+        <!-- Installation de Git -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-download"></i> Étape 1 : Installation de Git</h2>
+            
+            <div class="alert-custom alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>Prérequis :</strong> Avant d'initialiser un dépôt Git, vous devez d'abord installer Git sur votre ordinateur.
+                </div>
+            </div>
+
+            <h3><i class="fab fa-windows"></i> Installation sur Windows</h3>
+            <ol style="padding-left: 1.5rem;">
+                <li class="mb-3">
+                    <strong>Téléchargez Git :</strong>
+                    <p>Rendez-vous sur <a href="https://git-scm.com/download/win" target="_blank">git-scm.com/download/win</a></p>
+                </li>
+                <li class="mb-3">
+                    <strong>Lancez l'installateur :</strong>
+                    <p>Exécutez le fichier téléchargé et suivez les étapes d'installation</p>
+                </li>
+                <li class="mb-3">
+                    <strong>Options recommandées :</strong>
+                    <ul class="custom-list mt-2">
+                        <li>Cochez "Git Bash Here" et "Git GUI Here"</li>
+                        <li>Sélectionnez "Use Git from Git Bash only" (recommandé pour débuter)</li>
+                        <li>Choisissez "Checkout Windows-style, commit Unix-style line endings"</li>
+                        <li>Utilisez MinTTY comme terminal par défaut</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3><i class="fab fa-apple"></i> Installation sur macOS</h3>
+            <p><strong>Méthode 1 : Via Homebrew (recommandé)</strong></p>
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code># Installez Homebrew si ce n'est pas déjà fait
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Puis installez Git
+brew install git</code>
+            </div>
+
+            <p class="mt-3"><strong>Méthode 2 : Via le site officiel</strong></p>
+            <p>Téléchargez sur <a href="https://git-scm.com/download/mac" target="_blank">git-scm.com/download/mac</a></p>
+
+            <h3><i class="fab fa-linux"></i> Installation sur Linux</h3>
+            <p><strong>Debian/Ubuntu :</strong></p>
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code>sudo apt update
+sudo apt install git</code>
+            </div>
+
+            <p class="mt-3"><strong>Fedora :</strong></p>
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code>sudo dnf install git</code>
+            </div>
+
+            <h3><i class="fas fa-check-circle"></i> Vérifier l'installation</h3>
+            <p>Ouvrez un terminal (Git Bash sur Windows) et tapez :</p>
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code>git --version</code>
+            </div>
+            <p>Vous devriez voir la version de Git installée (ex: <code>git version 2.43.0</code>)</p>
+        </section>
+
+        <!-- Configuration initiale -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-cog"></i> Étape 2 : Configuration Initiale de Git</h2>
+            
+            <p>
+                Avant de créer votre premier dépôt, vous devez configurer votre identité Git. <br>
+                 Ces informations seront associées à chacun de vos commits.
+            </p>
+
+            <h3><i class="fas fa-user"></i> Configurer votre nom et email</h3>
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code># Remplacez par votre nom
+git config --global user.name "Votre Nom"
+
+# Remplacez par votre email
+git config --global user.email "votre.email@example.com"</code>
+            </div>
+
+            <div class="alert-custom alert-info mt-3">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Important :</strong> Utilisez l'email associé à votre compte GitHub/GitLab si vous prévoyez de synchroniser avec ces plateformes.
+                </div>
+            </div>
+
+            <h3><i class="fas fa-palette"></i> Configuration de l'éditeur par défaut</h3>
+            <p>Définissez l'éditeur de texte pour les messages de commit :</p>
+            
+            <div class="highlight-box">
+                <p><strong>VS Code (recommandé) :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code>git config --global core.editor "code --wait"</code>
+                </div>
+
+                <p class="mt-3"><strong>Nano (simple) :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code>git config --global core.editor "nano"</code>
+                </div>
+
+                <p class="mt-3"><strong>Vim :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code>git config --global core.editor "vim"</code>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-eye"></i> Vérifier votre configuration</h3>
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code># Voir toute la configuration
+git config --list
+
+# Voir une configuration spécifique
+git config user.name
+git config user.email</code>
+            </div>
+        </section>
+
+        <!-- Initialisation du dépôt -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-rocket"></i> Étape 3 : Initialiser un dépôt Git local</h2>
+            
+            <p>
+                Un <strong>dépôt Git</strong> (ou "repository") est un dossier contenant tous les fichiers de votre projet ainsi que l'historique complet des modifications.
+            </p>
+
+            <div class="step-container">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4><i class="fas fa-folder"></i> Créer ou se placer dans le dossier du projet</h4>
+                    
+                    <p><strong>Option A : Créer un nouveau projet</strong></p>
+                    <div class="code-block">
+                        <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                        <code># Créez un nouveau dossier
+mkdir mon-projet
+
+# Entrez dans ce dossier
+cd mon-projet</code>
+                    </div>
+
+                    <p class="mt-3"><strong>Option B : Utiliser un projet existant</strong></p>
+                    <div class="code-block">
+                        <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                        <code># Naviguez vers votre dossier existant
+cd chemin/vers/mon-projet</code>
+                    </div>
+
+                    <div class="alert-custom alert-info mt-3">
+                        <i class="fas fa-terminal"></i>
+                        <div>
+                            <strong>Conseil :</strong> Sur Windows, vous pouvez faire un clic droit dans le dossier et sélectionner "Git Bash Here" pour ouvrir directement le terminal dans ce dossier.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4><i class="fas fa-play"></i> Initialiser le dépôt Git</h4>
+                    
+                    <div class="code-block">
+                        <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                        <code>git init</code>
+                    </div>
+
+                    <p class="mt-3">Vous verrez un message comme :</p>
+                    <div class="code-block">
+                        <code>Initialized empty Git repository in /chemin/vers/mon-projet/.git/</code>
+                    </div>
+
+                    <div class="alert-custom alert-success mt-3">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>C'est fait !</strong> Un dossier caché <code>.git</code> a été créé. <br> Il contient toute la structure nécessaire au fonctionnement de Git. <strong> <br>Ne supprimez jamais ce dossier</strong>, sinon vous perdrez tout l'historique !
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-container">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4><i class="fas fa-search"></i> Vérifier le statut</h4>
+                    
+                    <p>Pour voir l'état actuel de votre dépôt :</p>
+                    <div class="code-block">
+                        <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                        <code>git status</code>
+                    </div>
+
+                    <p class="mt-3">Résultat attendu :</p>
+                    <div class="code-block">
+                        <code>On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)</code>
+                    </div>
+
+                    <p class="mt-3">Ce message indique que :</p>
+                    <ul class="custom-list">
+                        <li>Vous êtes sur la branche principale (main ou master)</li>
+                        <li>Aucun commit n'a encore été effectué</li>
+                        <li>Aucun fichier n'est suivi par Git</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fichier .gitignore -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-eye-slash"></i> Étape 4 : Créer un fichier .gitignore</h2>
+            
+            <p>
+                Le fichier <code>.gitignore</code> permet d'indiquer à Git quels fichiers ou dossiers <strong>ne doivent pas être versionnés</strong>.
+            </p>
+
+            <div class="alert-custom alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>Pourquoi ?</strong> Certains fichiers ne doivent jamais être versionnés : fichiers temporaires, dépendances (node_modules), fichiers de configuration locaux, mots de passe, etc.
+                </div>
+            </div>
+
+            <h3><i class="fas fa-file"></i> Créer le fichier .gitignore</h3>
+            <p>À la racine de votre projet, créez un fichier nommé <code>.gitignore</code> :</p>
+
+            <div class="code-block">
+                <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                <code># Windows
+touch .gitignore
+
+# Ou créez-le avec votre éditeur
+code .gitignore</code>
+            </div>
+
+            <h3><i class="fas fa-list"></i> Exemple de contenu .gitignore</h3>
+            
+            <div class="highlight-box">
+                <p><strong>Pour un projet web classique :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code># Dépendances
+node_modules/
+vendor/
+
+# Fichiers d'environnement
+.env
+.env.local
+
+# Fichiers de configuration IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Fichiers de build
+dist/
+build/
+*.min.js
+*.min.css
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp</code>
+                </div>
+            </div>
+
+            <div class="alert-custom alert-info mt-3">
+                <i class="fas fa-link"></i>
+                <div>
+                    <strong>Ressource :</strong> Pour générer un .gitignore adapté à votre projet, consultez <a href="https://www.toptal.com/developers/gitignore" target="_blank">gitignore.io</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premier commit -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-save"></i> Étape 5 : Faire votre premier Commit</h2>
+            
+            <p>
+                Un <strong>commit</strong> est un instantané de votre projet à un moment donné. <br> C'est comme une sauvegarde horodatée avec un message descriptif.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-file-alt"></i> 1. Créer des fichiers</h4>
+                        <p>Créez quelques fichiers pour commencer :</p>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code># Créez un fichier README
+echo "# Mon Projet" > README.md
+
+# Créez un fichier index.html
+echo "&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;Mon Projet&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;Hello World&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;" > index.html</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-search"></i> 2. Vérifier le statut</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git status</code>
+                        </div>
+                        <p class="mt-2">Vous verrez vos fichiers en rouge sous "Untracked files" (fichiers non suivis).</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-plus"></i> 3. Ajouter les fichiers à l'index (staging)</h4>
+                        <p>Pour ajouter tous les fichiers :</p>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git add .</code>
+                        </div>
+
+                        <p class="mt-3">Pour ajouter un fichier spécifique :</p>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git add index.html</code>
+                        </div>
+
+                        <p class="mt-3">Pour ajouter plusieurs fichiers :</p>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git add index.html style.css script.js</code>
+                        </div>
+
+                        <div class="alert-custom alert-info mt-3">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Staging Area :</strong> La commande <code>git add</code> ajoute les fichiers à la "staging area" (zone de transit). <br> C'est une zone intermédiaire avant le commit définitif.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-check"></i> 4. Créer le commit</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git commit -m "Premier commit : ajout de README et index.html"</code>
+                        </div>
+
+                        <div class="highlight-box mt-3">
+                            <h5><i class="fas fa-lightbulb"></i> Bonnes pratiques pour les messages de commit :</h5>
+                            <ul class="custom-list">
+                                <li>Utilisez l'impératif présent : "Ajoute" plutôt que "Ajouté" ou "Ajouter"</li>
+                                <li>Soyez concis mais descriptif (50 caractères max pour le titre)</li>
+                                <li>Commencez par un verbe d'action : Ajoute, Corrige, Supprime, Modifie</li>
+                                <li>Ne terminez pas par un point</li>
+                            </ul>
+
+                            <p class="mt-2"><strong>Exemples de bons messages :</strong></p>
+                            <ul style="padding-left: 1.5rem;">
+                                <li><code>Ajoute la page de contact</code></li>
+                                <li><code>Corrige le bug d'affichage sur mobile</code></li>
+                                <li><code>Supprime les fichiers temporaires</code></li>
+                                <li><code>Modifie le style du header</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4><i class="fas fa-history"></i> 5. Vérifier l'historique</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git log</code>
+                        </div>
+
+                        <p class="mt-2">Vous verrez l'historique de vos commits avec :</p>
+                        <ul class="custom-list">
+                            <li>Hash unique du commit</li>
+                            <li>Auteur et email</li>
+                            <li>Date et heure</li>
+                            <li>Message du commit</li>
+                        </ul>
+
+                        <p class="mt-3"><strong>Version simplifiée :</strong></p>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git log --oneline</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-custom alert-success">
+                <i class="fas fa-trophy"></i>
+                <div>
+                    <strong>Félicitations !</strong> Vous venez de créer votre premier commit Git. Votre projet est maintenant versionné !
+                </div>
+            </div>
+        </section>
+
+        <!-- Commandes essentielles -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-terminal"></i> Commandes Git essentielles</h2>
+            
+            <p>Voici un récapitulatif des commandes Git les plus utilisées au quotidien :</p>
+
+            <table class="command-table">
+                <thead>
+                    <tr>
+                        <th>Commande</th>
+                        <th>Description</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>git init</code></td>
+                        <td>Initialise un nouveau dépôt Git</td>
+                        <td><code>git init</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git status</code></td>
+                        <td>Affiche l'état des fichiers</td>
+                        <td><code>git status</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git add</code></td>
+                        <td>Ajoute des fichiers à l'index</td>
+                        <td><code>git add .</code> ou <code>git add fichier.js</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git commit</code></td>
+                        <td>Crée un commit avec les fichiers indexés</td>
+                        <td><code>git commit -m "Message"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git log</code></td>
+                        <td>Affiche l'historique des commits</td>
+                        <td><code>git log --oneline</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git diff</code></td>
+                        <td>Affiche les différences non indexées</td>
+                        <td><code>git diff</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git branch</code></td>
+                        <td>Liste, crée ou supprime des branches</td>
+                        <td><code>git branch ma-branche</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git checkout</code></td>
+                        <td>Change de branche ou restaure des fichiers</td>
+                        <td><code>git checkout ma-branche</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git merge</code></td>
+                        <td>Fusionne une branche dans la branche courante</td>
+                        <td><code>git merge ma-branche</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git remote</code></td>
+                        <td>Gère les dépôts distants</td>
+                        <td><code>git remote add origin URL</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git push</code></td>
+                        <td>Envoie les commits vers un dépôt distant</td>
+                        <td><code>git push origin main</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git pull</code></td>
+                        <td>Récupère et fusionne depuis un dépôt distant</td>
+                        <td><code>git pull origin main</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>git clone</code></td>
+                        <td>Clone un dépôt distant</td>
+                        <td><code>git clone URL</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Workflow Git -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-project-diagram"></i> Workflow Git quotidien</h2>
+            
+            <p>Voici le cycle de travail typique avec Git :</p>
+
+            <div class="row g-3 mt-3">
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: #f59e0b;"><i class="fas fa-edit"></i></div>
+                        <h4>1. Modifier</h4>
+                        <p>Travaillez sur vos fichiers, ajoutez du code, créez de nouvelles fonctionnalités.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: #3b82f6;"><i class="fas fa-plus-circle"></i></div>
+                        <h4>2. Indexer</h4>
+                        <p>Ajoutez les modifications à l'index avec <code>git add</code></p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: #10b981;"><i class="fas fa-save"></i></div>
+                        <h4>3. Commiter</h4>
+                        <p>Sauvegardez vos modifications avec <code>git commit</code></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box mt-4">
+                <h4><i class="fas fa-code"></i> Exemple de workflow complet :</h4>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code># 1. Vérifier l'état actuel
+git status
+
+# 2. Créer/modifier des fichiers
+# (vous travaillez dans votre éditeur)
+
+# 3. Voir les modifications
+git diff
+
+# 4. Ajouter les fichiers modifiés
+git add .
+
+# 5. Vérifier ce qui va être commité
+git status
+
+# 6. Créer le commit
+git commit -m "Ajoute la fonctionnalité X"
+
+# 7. Voir l'historique
+git log --oneline
+
+# 8. Envoyer vers le dépôt distant (si configuré)
+git push origin main</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Branches -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-code-branch"></i> Travailler avec les Branches</h2>
+            
+            <p>
+                Les <strong>branches</strong> permettent de développer des fonctionnalités isolées sans affecter le code principal.
+            </p>
+
+            <h3><i class="fas fa-info-circle"></i> Pourquoi utiliser des branches ?</h3>
+            <ul class="custom-list">
+                <li>Développer de nouvelles fonctionnalités sans casser le code principal</li>
+                <li>Tester des idées en toute sécurité</li>
+                <li>Travailler en équipe sans conflits</li>
+                <li>Maintenir plusieurs versions (production, développement, test)</li>
+            </ul>
+
+            <h3><i class="fas fa-terminal"></i> Commandes pour les branches</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Lister les branches</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code># Liste les branches locales
+git branch
+
+# Liste toutes les branches (locales et distantes)
+git branch -a</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Créer une nouvelle branche</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code># Créer une branche
+git branch nouvelle-fonctionnalite
+
+# Créer et basculer sur la branche en une commande
+git checkout -b nouvelle-fonctionnalite</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Changer de branche</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code># Basculer sur une branche existante
+git checkout nouvelle-fonctionnalite
+
+# Nouvelle syntaxe (Git 2.23+)
+git switch nouvelle-fonctionnalite</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Fusionner des branches</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code># D'abord, retourner sur la branche principale
+git checkout main
+
+# Puis fusionner la branche de fonctionnalité
+git merge nouvelle-fonctionnalite</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4>Supprimer une branche</h4>
+                        <div class="code-block">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code># Supprimer une branche locale (après fusion)
+git branch -d nouvelle-fonctionnalite
+
+# Forcer la suppression
+git branch -D nouvelle-fonctionnalite</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Erreurs courantes -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-exclamation-circle"></i> Erreurs courantes et solutions</h2>
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="alert-custom alert-danger">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <strong>❌ Oublier de faire git add avant git commit</strong>
+                            <p><strong>Symptôme :</strong> <code>nothing to commit</code></p>
+                            <p><strong>Solution :</strong> Ajoutez d'abord vos fichiers avec <code>git add .</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="alert-custom alert-danger">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <strong>❌ Message de commit vide</strong>
+                            <p><strong>Symptôme :</strong> <code>Aborting commit due to empty commit message</code></p>
+                            <p><strong>Solution :</strong> N'oubliez pas le <code>-m "message"</code> dans votre commit</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="alert-custom alert-danger">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <strong>❌ Modifications non sauvegardées</strong>
+                            <p><strong>Symptôme :</strong> <code>error: Your local changes would be overwritten</code></p>
+                            <p><strong>Solution :</strong> Committez ou sauvegardez vos changements avec <code>git stash</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="alert-custom alert-danger">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <strong>❌ Supprimer le dossier .git par erreur</strong>
+                            <p><strong>Symptôme :</strong> <code>fatal: not a git repository</code></p>
+                            <p><strong>Solution :</strong> Tout l'historique est perdu. Il faut réinitialiser avec <code>git init</code></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="mt-4"><i class="fas fa-life-ring"></i> Commandes de secours</h3>
+            
+            <div class="highlight-box">
+                <p><strong>Annuler le dernier commit (mais garder les modifications) :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code>git reset --soft HEAD~1</code>
+                </div>
+
+                <p class="mt-3"><strong>Annuler toutes les modifications non commitées :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code>git reset --hard</code>
+                </div>
+
+                <p class="mt-3"><strong>Retirer un fichier de l'index (avant commit) :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code>git reset HEAD fichier.js</code>
+                </div>
+
+                <p class="mt-3"><strong>Sauvegarder temporairement des modifications :</strong></p>
+                <div class="code-block">
+                    <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                    <code># Sauvegarder
+git stash
+
+# Récupérer
+git stash pop</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bonnes pratiques -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-check-double"></i> Bonnes pratiques Git</h2>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: var(--success-color);"><i class="fas fa-save"></i></div>
+                        <h4>1. Commitez régulièrement</h4>
+                        <p>Faites des commits fréquents avec des modifications logiques. <br> Un commit = une fonctionnalité ou une correction.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: var(--info-color);"><i class="fas fa-comment"></i></div>
+                        <h4>2. Messages explicites</h4>
+                        <p>Écrivez des messages de commit clairs et descriptifs. Votre futur vous (et vos collègues) vous remercieront.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: var(--warning-color);"><i class="fas fa-code-branch"></i></div>
+                        <h4>3. Utilisez des branches</h4>
+                        <p>Ne travaillez jamais directement sur main/master. Créez une branche pour chaque fonctionnalité.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: var(--accent-color);"><i class="fas fa-eye-slash"></i></div>
+                        <h4>4. Configurez .gitignore</h4>
+                        <p>Créez un .gitignore dès le début du projet pour éviter de versionner des fichiers inutiles.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: var(--primary-color);"><i class="fas fa-sync"></i></div>
+                        <h4>5. Synchronisez régulièrement</h4>
+                        <p>Si vous travaillez avec un dépôt distant, faites des pull réguliers et pushez votre travail souvent.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="example-card">
+                        <div class="icon" style="color: var(--secondary-color);"><i class="fas fa-shield-alt"></i></div>
+                        <h4>6. Ne commitez jamais de secrets</h4>
+                        <p>Mots de passe, clés API, tokens : utilisez des variables d'environnement et .gitignore.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prochaines étapes -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-arrow-right"></i> Prochaines étapes</h2>
+            
+            <p>Maintenant que vous savez initialiser un dépôt Git local, voici les prochaines compétences à acquérir :</p>
+
+            <div class="row g-3 mt-3">
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fab fa-github"></i> 1. Créer un compte GitHub/GitLab</h4>
+                        <p>Créez un compte sur une plateforme d'hébergement pour sauvegarder votre code en ligne et collaborer.</p>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li><a href="https://github.com" target="_blank">GitHub</a> (le plus populaire)</li>
+                            <li><a href="https://gitlab.com" target="_blank">GitLab</a> (alternative open source)</li>
+                            <li><a href="https://bitbucket.org" target="_blank">Bitbucket</a> (par Atlassian)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-cloud-upload-alt"></i> 2. Pousser votre code en ligne</h4>
+                        <p>Apprenez à synchroniser votre dépôt local avec un dépôt distant :</p>
+                        <div class="code-block mt-2">
+                            <button class="copy-button" onclick="copyCode(this)">Copier</button>
+                            <code>git remote add origin URL
+git push -u origin main</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-users"></i> 3. Collaborer avec d'autres développeurs</h4>
+                        <p>Apprenez le workflow collaboratif :</p>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li>Cloner un dépôt existant</li>
+                            <li>Créer des pull requests</li>
+                            <li>Résoudre les conflits de merge</li>
+                            <li>Faire des code reviews</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-book"></i> 4. Approfondir Git</h4>
+                        <p>Explorez les fonctionnalités avancées :</p>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li>Rebase et squash de commits</li>
+                            <li>Git hooks (automatisation)</li>
+                            <li>Submodules et subtrees</li>
+                            <li>Git flow et workflows avancés</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ressources -->
+        <section class="content-section fade-in">
+            <h2><i class="fas fa-book-open"></i> Ressources pour aller plus loin</h2>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-file-alt"></i> Documentation officielle</h4>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li><a href="https://git-scm.com/doc" target="_blank">Documentation Git (EN)</a></li>
+                            <li><a href="https://git-scm.com/book/fr/v2" target="_blank">Pro Git Book (FR)</a></li>
+                            <li><a href="https://docs.github.com/fr" target="_blank">Documentation GitHub (FR)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-graduation-cap"></i> Tutoriels interactifs</h4>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li><a href="https://learngitbranching.js.org/?locale=fr_FR" target="_blank">Learn Git Branching (FR)</a></li>
+                            <li><a href="https://www.katacoda.com/courses/git" target="_blank">Katacoda Git (EN)</a></li>
+                            <li><a href="https://gitexercises.fracz.com/" target="_blank">Git Exercises (EN)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-video"></i> Vidéos et cours</h4>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li><a href="https://www.youtube.com/watch?v=gp_k0UVOYMw" target="_blank">Git et GitHub - Grafikart (FR)</a></li>
+                            <li><a href="https://openclassrooms.com/fr/courses/7162856-gerez-du-code-avec-git-et-github" target="_blank">OpenClassrooms - Git et GitHub (FR)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="example-card">
+                        <h4><i class="fas fa-tools"></i> Outils pratiques</h4>
+                        <ul style="font-size: var(--font-sm); padding-left: 1.2rem;">
+                            <li><a href="https://www.toptal.com/developers/gitignore" target="_blank">Générateur .gitignore</a></li>
+                            <li><a href="https://ohshitgit.com/fr" target="_blank">Oh Shit, Git!? (aide d'urgence)</a></li>
+                            <li><a href="https://www.conventionalcommits.org/fr/" target="_blank">Conventional Commits (convention)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message de motivation -->
+        <section class="content-section fade-in" style="text-align: center;">
+            <h2 style="color: var(--primary-color);"><i class="fas fa-heart"></i> Félicitations !</h2>
+            <p style="font-size: var(--font-lg); font-weight: 600; color: var(--dark-color);">
+                Vous venez de franchir une étape importante dans votre formation de développeur web. <br> Git est un outil que vous utiliserez quotidiennement tout au long de votre carrière.
+            </p>
+            <p style="font-size: var(--font-base);">
+                Ne vous inquiétez pas si tout ne semble pas clair immédiatement. Git s'apprend par la pratique. <br> Plus vous l'utiliserez, plus il deviendra naturel. N'hésitez pas à faire des erreurs dans vos projets personnels, c'est comme ça qu'on apprend !
+            </p>
+            <p style="font-size: var(--font-base); font-weight: 600;">
+                Maintenant, à vous de jouer : créez un dépôt pour chacun de vos projets et prenez l'habitude de commiter régulièrement. <br> Votre futur vous remerciera ! 💪
+            </p>
+            <div style="margin-top: var(--spacing-md);">
+                <span class="badge-custom" style="font-size: var(--font-base); padding: var(--spacing-sm) var(--spacing-md);">
+                    <i class="fab fa-git-alt"></i> Happy Coding!
+                </span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>Document réalisé par MODE 83 - Centre de formation du numérique et des innovations</strong></p>
+            <p>Formateur : Jean-Claude Lugo | Draguignan, France</p>
+            <p>Formation DWWM - Développeur Web et Web Mobile</p>
+            <p class="mt-3">
+                <small>
+                    &copy; 2025 MODE 83. Titre Professionnel DWWM - RNCP37674 - Niveau 5 (Bac+2)
+                    <br>
+                    Git est un logiciel libre créé par Linus Torvalds
+                </small>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button id="back-to-top" aria-label="Retour en haut de la page" title="Retour en haut">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+
+    <script>
+        // Strict mode pour éviter les erreurs
+        'use strict';
+
+        // Fonction pour générer les particules
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            if (!particlesContainer) return;
+
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Barre de progression au scroll
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progress-bar');
+            if (!progressBar) return;
+
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+
+            progressBar.style.width = scrollPercent + '%';
+            progressBar.setAttribute('aria-valuenow', Math.round(scrollPercent));
+        }
+
+        // Bouton retour en haut
+        function toggleBackToTopButton() {
+            const backToTopBtn = document.getElementById('back-to-top');
+            if (!backToTopBtn) return;
+
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        }
+
+        // Fonction pour remonter en haut
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Intersection Observer pour les animations au scroll
+        function initScrollAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '100px',
+                threshold: 0.05
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(function(element) {
+                observer.observe(element);
+            });
+            
+            // Forcer l'affichage des sections déjà visibles au chargement
+            setTimeout(function() {
+                fadeElements.forEach(function(element) {
+                    const rect = element.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (isVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }, 100);
+        }
+
+        // Fonction pour copier le code
+        function copyCode(button) {
+            const codeBlock = button.nextElementSibling;
+            const code = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(code).then(function() {
+                button.textContent = 'Copié !';
+                button.classList.add('copied');
+                
+                setTimeout(function() {
+                    button.textContent = 'Copier';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Erreur lors de la copie:', err);
+            });
+        }
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Génération des particules
+            createParticles();
+
+            // Configuration du bouton retour en haut
+            const backToTopBtn = document.getElementById('back-to-top');
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', scrollToTop);
+            }
+
+            // Animations au scroll
+            initScrollAnimations();
+
+            // Mise à jour initiale
+            updateProgressBar();
+            toggleBackToTopButton();
+        });
+
+        // Événements de scroll avec optimisation
+        let ticking = false;
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    updateProgressBar();
+                    toggleBackToTopButton();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Gestion du focus pour l'accessibilité
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('mousedown', function() {
+            document.body.classList.remove('keyboard-navigation');
+        });
+
+        // Performance : lazy loading des images (si ajout d'images)
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                            imageObserver.unobserve(img);
+                        }
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(function(img) {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>
